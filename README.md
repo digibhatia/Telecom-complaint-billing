@@ -45,3 +45,21 @@ python -m agents.escalation_coordination_agents          # Module 5 demo
 ```
 pytest tests/ -v
 ```
+18 tests across all 5 modules — the pure decision logic (billing math,
+classification, routing rules, escalation rules, duplicate detection) is
+separated from any LangGraph/AutoGen/ChromaDB/OpenAI dependency, so this
+suite runs with nothing installed but Python and pytest itself.
+
+## Why Each Module Landed on Its BMAD Decision
+
+| Module | Decision | Why |
+|---|---|---|
+| 1. Billing Calculation | No-AI | Deterministic, audited, financial — no ambiguity to resolve |
+| 2. Billing Dispute Assistant | RAG | Natural-language Q&A grounded in stable policy documents + Module 1's exact figures |
+| 3. Complaint Intake | AI Workflow | One AI step (classification) inside an otherwise fixed sequence |
+| 4. Complaint Resolution | Agentic | Genuine case-to-case reasoning a fixed workflow can't express |
+| 5. Escalation Coordination | Multi-Agent | Genuinely separable roles needed during cross-channel spike events |
+
+See `Case_Study_1_Telecom_Billing_Complaint_Platform.docx` for the full
+BMAD walkthrough (prompts, pros/cons, tech stack and cloud comparisons)
+this repo implements.
