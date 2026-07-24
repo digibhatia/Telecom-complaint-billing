@@ -1,0 +1,8 @@
+flask
+chromadb
+openai
+langgraph
+pyautogen
+python-dotenv
+requests
+pytest
