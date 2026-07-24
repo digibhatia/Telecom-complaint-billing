@@ -10,6 +10,9 @@ separates a "Workflow" from an "Agent" (Module 4).
 
 import os
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from workflows.intake_logic import classify_complaint, is_valid_classification, route_ticket
 

@@ -12,9 +12,12 @@ import os
 from typing import TypedDict, Optional
 
 import requests
+from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
 
 from agents.resolution_logic import classify_complaint, decide_escalation
+
+load_dotenv()
 
 API_BASE = os.environ.get("MOCK_API_BASE", "http://localhost:5000")
 HEADERS = {"Authorization": f"Bearer {os.environ.get('MOCK_API_TOKEN', 'demo-token-12345')}"}

@@ -8,7 +8,10 @@ structured API stand in for a policy explanation.
 """
 
 import os
+from dotenv import load_dotenv
 from services.billing_service import get_bill_for_customer
+
+load_dotenv()
 
 STORE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "vector_store", "chroma")
 

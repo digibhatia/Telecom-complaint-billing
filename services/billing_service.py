@@ -8,6 +8,9 @@ revisited as models improve.
 
 import os
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 LATE_FEE_FLAT = 50
 TAX_RATE = 0.18
